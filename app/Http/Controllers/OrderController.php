@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Http\Requests\ExtendReturnRequest;
 use App\Models\OrderItem;
+use App\Models\User;
+use App\Notifications\NewOrderNotification;
 
 class OrderController extends Controller
 {
@@ -57,6 +59,9 @@ class OrderController extends Controller
 
         return $order;
     });
+
+        User::where('role', 'library_owner')
+            ->each(fn($owner) => $owner->notify(new NewOrderNotification($order)));
 
     return response()->json([
         'message' => 'تم إنشاء الطلب',

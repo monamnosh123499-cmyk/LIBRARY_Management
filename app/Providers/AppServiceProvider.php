@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Support\ServiceProvider;
 
+use Illuminate\Support\Facades\View;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('layout.app', function ($view) {
+            $owner = User::where('role', 'library_owner')->first();
+
+            $view->with('unreadCount', $owner?->unreadNotifications()->count() ?? 0);
+        });
     }
 }

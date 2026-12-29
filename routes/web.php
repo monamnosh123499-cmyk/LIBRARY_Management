@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\AdminSessionController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 
 Route::get('/admin/login', [AdminSessionController::class, 'create'])->middleware('guest')->name('login');
 Route::post('/admin/login', [AdminSessionController::class, 'store'])->middleware('guest')->name('admin.login.store');
@@ -19,6 +20,10 @@ Route::middleware(['auth', 'owner'])->prefix('admin')->name('admin.')->group(fun
     Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::patch('orders/{order}/pay', [AdminOrderController::class, 'markPaid'])->name('orders.pay');
+
+
+
+Route::get('notifications', [AdminNotificationController::class, 'index'])->name('notifications.index');
 });
 
 Route::get('/locale/{locale}', function (string $locale) {
